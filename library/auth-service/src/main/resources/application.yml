@@ -1,0 +1,36 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    url: jdbc:mysql://library-mysql:3306/auth_db?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: sGeek414+2
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: library-nacos:8848
+        enabled: true
+
+
+jwt:
+  secret: 9f1f0c2c0a8f4b6d8e1c3a5b7d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f80912
+  expiration-ms: 86400000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"

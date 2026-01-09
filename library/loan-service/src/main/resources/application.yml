@@ -1,0 +1,52 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: loan-service
+
+  datasource:
+    url: jdbc:mysql://library-mysql:3306/loan_db?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: root123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  rabbitmq:
+    host: library-rabbitmq
+    port: 5672
+    username: admin
+    password: admin123
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: library-nacos:8848
+        enabled: true
+
+feign:
+  circuitbreaker:
+    enabled: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      book-service:
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+  retry:
+    instances:
+      book-service:
+        max-attempts: 3
+        wait-duration: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"

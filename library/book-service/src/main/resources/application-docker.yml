@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: book-service
+
+  datasource:
+    url: jdbc:mysql://mysql:3306/book_db?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: root123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+        username: nacos
+        password: nacos
+        enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
